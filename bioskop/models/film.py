@@ -1,9 +1,10 @@
 class Film:
 
-    def __init__(self, judul, durasi, harga_dasar):
+    def __init__(self, judul, durasi, genre, harga_dasar):
         self.id = None
         self.judul = judul
         self.durasi = durasi
+        # self.durasi = genre
         self.harga_dasar = harga_dasar
 
     @property
