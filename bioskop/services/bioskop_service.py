@@ -26,15 +26,27 @@ class BioskopService:
     def daftar_film(self):
         return self.film_repo.semua()
 
-    def tambah_film(self, judul, durasi, harga_dasar):
-        film = Film(judul, durasi, harga_dasar)
+    def tambah_film(self, judul, durasi, genre, harga_dasar):
+        if not isinstance(genre, str) or not genre.strip():
+            raise BioskopError("Genre tidak boleh kosong.")
+
+        film = Film(
+            judul=judul,
+            durasi=durasi,
+            genre=genre.strip(),
+            harga_dasar=harga_dasar
+        )
         return self.film_repo.tambah(film)
 
-    def ubah_film(self, id, judul, durasi, harga_dasar):
+    def ubah_film(self, id, judul, durasi, genre, harga_dasar):
+        if not isinstance(genre, str) or not genre.strip():
+            raise BioskopError("Genre tidak boleh kosong.")
+
         film = self.film_repo.cari(id)
 
         film.judul = judul
         film.durasi = durasi
+        film.genre = genre.strip()
         film.harga_dasar = harga_dasar
 
         self.film_repo.ubah(film)
@@ -94,10 +106,10 @@ class BioskopService:
             if kursi not in kursi_terisi
         ]
 
-    def pesan_tiket(self, jadwal_id, kursi, jenis_tiket, nama_pemesan):
-        # Validasi nama pemesan
-        if not nama_pemesan or not nama_pemesan.strip():
-            raise BioskopError("Nama pemesan tidak boleh kosong.")
+    def pesan_tiket(self, jadwal_id, kursi, jenis_tiket, nama_pelanggan):
+        # Validasi nama pelanggan
+        if not isinstance(nama_pelanggan, str) or not nama_pelanggan.strip():
+            raise BioskopError("Nama pelanggan tidak boleh kosong.")
 
         # Validasi jadwal
         jadwal = self.jadwal_repo.cari(jadwal_id)
@@ -123,10 +135,10 @@ class BioskopService:
         jenis = jenis_tiket.strip().lower()
 
         if jenis == "reguler":
-            tiket = TiketReguler(film.harga_dasar)
+            jumlah_tiket = TiketReguler(film.harga_dasar)
 
         elif jenis == "vip":
-            tiket = TiketVIP(film.harga_dasar)
+            jumlah_tiket = TiketVIP(film.harga_dasar)
 
         else:
             raise BioskopError(
@@ -137,8 +149,8 @@ class BioskopService:
         pesanan = Pesanan(
             jadwal_id,
             kursi,
-            nama_pemesan.strip(),
-            tiket
+            nama_pelanggan.strip(),
+            jumlah_tiket
         )
 
         return self.pesanan_repo.tambah(pesanan)
