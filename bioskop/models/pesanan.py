@@ -1,5 +1,6 @@
 from datetime import datetime
 
+
 class Pesanan:
 
     def __init__(self, jadwal_id, kursi, nama_pelanggan, jumlah_tiket):
@@ -31,3 +32,11 @@ class Pesanan:
             raise ValueError("Nama pelanggan tidak boleh kosong.")
 
         self.__nama_pelanggan = nilai.strip()
+
+    @property
+    def total_harga(self):
+        return self.jumlah_tiket.hitung_harga()
+
+    @property
+    def jenis_tiket(self):
+        return self.jumlah_tiket.info()
