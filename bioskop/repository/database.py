@@ -3,6 +3,7 @@ from pathlib import Path
 
 DB_PATH = Path("cinebali.db")
 
+# IF NOT EXISTS: tabel hanya dibuat kalau belum ada, jadi data lama aman
 SKEMA = """
 CREATE TABLE IF NOT EXISTS film (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -37,7 +38,9 @@ CREATE TABLE IF NOT EXISTS pesanan (
 
 def buka_koneksi(path=DB_PATH):
     conn = sqlite3.connect(path)
+    # supaya kolom bisa diakses pakai nama, misalnya baris["judul"]
     conn.row_factory = sqlite3.Row
+    # SQLite tidak mengecek foreign key kalau ini tidak diaktifkan
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
