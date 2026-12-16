@@ -10,8 +10,8 @@ class BioskopService:
     # Daftar kursi setiap studio
     DAFTAR_KURSI = [
         f"{baris}{nomor}"
-        for baris in ["A", "B"]
-        for nomor in range(1, 11)
+        for baris in ["A", "B", "C", "D", "E"]
+        for nomor in range(1, 9)
     ]
 
     def __init__(self, film_repo, jadwal_repo, pesanan_repo):
