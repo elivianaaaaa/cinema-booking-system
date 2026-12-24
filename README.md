@@ -24,18 +24,25 @@ Laporan proyek aplikasi pemesanan tiket bioskop berbasis terminal (TUI) dengan P
 
 ## (b) Class, Tanggung Jawab, dan Hubungan Antar-Class
 
-Aplikasi dibagi menjadi beberapa lapisan: **UI → Service → Repository → Database**. Class model menyimpan data dan aturan objek.
+Aplikasi CineBali menggunakan arsitektur berlapis (**UI → Service → Repository → Database**) untuk memisahkan tampilan, logika bisnis, dan pengelolaan data. Setiap class memiliki tanggung jawab masing-masing sesuai fungsinya.
 
-```
-main.py                  titik masuk aplikasi
-tes.py                   skrip uji alur pemesanan (database di memori)
-bioskop/
-├── exceptions.py        exception khusus aplikasi
-├── models/              Film, Jadwal, Pesanan, Tiket
-├── repository/          koneksi, skema, dan query database
-├── services/            logika bisnis
-├── ui/menu.py           menu dan tampilan terminal (berupa fungsi)
-└── data/                skrip database tahap awal (tidak dipakai aplikasi)
+**Struktur direktori proyek:**
+
+```text
+cinema-booking-system/
+├── main.py                  titik masuk aplikasi
+├── tes.py                   pengujian alur pemesanan
+├── requirements.txt         daftar dependensi
+├── README.md                dokumentasi proyek
+├── bioskop/
+│   ├── exceptions.py        custom exception aplikasi
+│   ├── models/              model Film, Jadwal, Pesanan, dan Tiket
+│   ├── repository/          koneksi, skema, dan operasi database
+│   ├── services/            logika bisnis aplikasi
+│   ├── ui/
+│   │   └── menu.py          tampilan dan navigasi terminal
+│   └── data/                skrip database tahap awal (tidak digunakan)
+└── assets/                  gambar dan dokumentasi visual
 ```
 
 ### Daftar class
@@ -90,103 +97,103 @@ Gambar berikut dirender dari keluaran terminal saat aplikasi dijalankan dengan d
 
 Pusat navigasi ke seluruh fitur.
 
-![Menu utama](docs/screenshots/01-menu-utama.png)
+![Menu utama](assets/menu-cinebali.png)
 
 ### 2. Menu Kelola Film
 
 Submenu untuk data film.
 
-![Menu Kelola Film](docs/screenshots/02-menu-film.png)
+![Menu Kelola Film](assets/kelola-film-cinebali.png)
 
 ### 3. Tambah film
 
 Mengisi judul, durasi, genre, dan harga dasar.
 
-![Tambah film](docs/screenshots/03-tambah-film.png)
+![Tambah film](assets/tambah-film-cinebali.png)
 
 ### 4. Lihat film
 
 Menampilkan film dalam bentuk tabel.
 
-![Lihat film](docs/screenshots/04-daftar-film.png)
+![Lihat film](assets/lihat-film-cinebali.png)
 
 ### 5. Ubah film
 
 Memilih film berdasarkan ID lalu mengisi data baru.
 
-![Ubah film](docs/screenshots/05-ubah-film.png)
+![Ubah film](assets/ubah-film-cinebali.png)
 
 ### 6. Hapus film
 
 Menghapus film setelah konfirmasi.
 
-![Hapus film](docs/screenshots/06-hapus-film.png)
+![Hapus film](assets/hapus-film-cinebali.png)
 
 ### 7. Menu Kelola Jadwal
 
 Submenu untuk jadwal tayang.
 
-![Menu Kelola Jadwal](docs/screenshots/07-menu-jadwal.png)
+![Menu Kelola Jadwal](assets/kelola-jadwal-cinebali.png)
 
 ### 8. Tambah jadwal
 
 Format tanggal dan jam divalidasi.
 
-![Tambah jadwal](docs/screenshots/08-tambah-jadwal.png)
+![Tambah jadwal](assets/tambah-jadwal-cinebali.png)
 
 ### 9. Lihat jadwal
 
 Diurutkan berdasarkan tanggal dan jam.
 
-![Lihat jadwal](docs/screenshots/09-daftar-jadwal.png)
+![Lihat jadwal](assets/lihat-jadwal-cinebali.png)
 
 ### 10. Ubah jadwal
 
 Mengubah film, studio, tanggal, atau jam.
 
-![Ubah jadwal](docs/screenshots/10-ubah-jadwal.png)
+![Ubah jadwal](assets/ubah-jadwal-cinebali.png)
 
 ### 11. Hapus jadwal
 
 Menghapus jadwal setelah konfirmasi.
 
-![Hapus jadwal](docs/screenshots/11-hapus-jadwal.png)
+![Hapus jadwal](assets/hapus-jadwal-cinebali.png)
 
 ### 12. Pesan tiket
 
 Memilih satu atau beberapa kursi, jenis tiket, dan nama pemesan.
 
-![Pesan tiket](docs/screenshots/12-pesan-tiket.png)
+![Pesan tiket](assets/pesan-tiket-cinebali.png)
 
 ### 13. Validasi kursi terisi
 
 Kursi terisi ditandai `XX` dan ditolak jika dipilih.
 
-![Validasi kursi terisi](docs/screenshots/13-kursi-terisi.png)
+![Validasi kursi terisi](assets/validasi-kursi-terisi.png)
 
 ### 14. Riwayat pesanan
 
 Menampilkan kursi, pemesan, jenis, total, dan waktu.
 
-![Riwayat pesanan](docs/screenshots/14-riwayat-pesanan.png)
+![Riwayat pesanan](assets/riwayat-pesanan.png)
 
 ### 15. Batalkan pesanan
 
 Kursi yang dibatalkan tersedia kembali.
 
-![Batalkan pesanan](docs/screenshots/15-batalkan-pesanan.png)
+![Batalkan pesanan](assets/batal-pesan-tiket.png)
 
 ### 16. Perlindungan data film
 
 Film yang memiliki jadwal tidak dapat dihapus.
 
-![Perlindungan data film](docs/screenshots/16-hapus-film-ditolak.png)
+![Perlindungan data film](assets/perlindungan-data-film.png)
 
 ### 17. Perlindungan data jadwal
 
 Jadwal yang memiliki pesanan tidak dapat dihapus.
 
-![Perlindungan data jadwal](docs/screenshots/17-hapus-jadwal-ditolak.png)
+![Perlindungan data jadwal](assets/perlindungan-data-jadwal.png)
 
 ## (e) Pembagian Tugas Anggota
 
@@ -246,10 +253,3 @@ Database awalnya kosong, jadi ikuti urutan ini:
 2. Pilih **2. Kelola Jadwal**, lalu tambahkan jadwal.
 3. Pilih **3. Pesan Tiket**.
 4. Cek hasilnya di **4. Riwayat Pesanan**.
-
-## Keterbatasan
-
-- Belum ada pemeriksaan jadwal bentrok pada studio dan waktu yang sama.
-- Nama studio belum divalidasi, dan tanggal yang sudah lewat masih diterima.
-- Belum ada login atau pembagian hak akses.
-- Skrip di `bioskop/data/` memakai skema lama yang terpisah dari `cinebali.db` dan tidak diperlukan untuk menjalankan aplikasi.
