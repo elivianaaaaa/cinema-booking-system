@@ -58,76 +58,15 @@ bioskop/
 
 ### Diagram class
 
-```mermaid
-classDiagram
-    class Tiket {
-        <<abstract>>
-        +hitung_harga()
-        +info()
-    }
-    Tiket <|-- TiketReguler
-    Tiket <|-- TiketVIP
-    Exception <|-- BioskopError
-    BioskopError <|-- KursiSudahTerisiError
-    BioskopError <|-- DataTidakDitemukanError
+Class diagram berikut menggambarkan struktur class Sistem Pemesanan Tiket Bioskop CineBali, hubungan antarclass, serta penerapan konsep OOP dan hierarki Custom Exception dalam sistem.
 
-    Pesanan o-- Tiket : memiliki
-    Film "1" -- "0..*" Jadwal : film_id
-    Jadwal "1" -- "0..*" Pesanan : jadwal_id
-
-    BioskopService o-- FilmRepository
-    BioskopService o-- JadwalRepository
-    BioskopService o-- PesananRepository
-    FilmRepository ..> Film
-    JadwalRepository ..> Jadwal
-    PesananRepository ..> Pesanan
-    BioskopService ..> Tiket : membuat
-```
-
-### Penerapan konsep OOP
-
-- **Enkapsulasi:** `Film` dan `Pesanan` memakai `@property` dan setter untuk memvalidasi data.
-- **Abstraksi:** `Tiket` adalah *abstract base class* dengan method abstrak.
-- **Pewarisan:** `TiketReguler` dan `TiketVIP` mewarisi `Tiket`; exception khusus mewarisi `BioskopError`.
-- **Polimorfisme:** `Pesanan.total_harga` memanggil `hitung_harga()` tanpa perlu tahu jenis tiketnya.
-- **Dependency injection:** ketiga repository dibuat di `main.py` lalu diberikan ke `BioskopService`.
-
-Atribut `Pesanan.jumlah_tiket` pada kode sebenarnya berisi objek `Tiket`, bukan jumlah. Satu pesanan mewakili satu kursi.
+![Class Diagram CineBali](assets/class-diagram_cinebali.png)
 
 ## (c) Struktur Basis Data
 
-Database SQLite `cinebali.db` dibuat otomatis di folder tempat aplikasi dijalankan.
+Struktur basis data berikut menggambarkan rancangan database CineBali yang terdiri dari tiga tabel utama, yaitu film, jadwal, dan pesanan, beserta relasi antar tabel menggunakan Primary Key dan Foreign Key.
 
-```mermaid
-erDiagram
-    film ||--o{ jadwal : memiliki
-    jadwal ||--o{ pesanan : menerima
-    film {
-        INTEGER id PK
-        TEXT judul
-        INTEGER durasi
-        TEXT genre
-        INTEGER harga_dasar
-    }
-    jadwal {
-        INTEGER id PK
-        INTEGER film_id FK
-        TEXT studio
-        TEXT tanggal
-        TEXT jam
-    }
-    pesanan {
-        INTEGER id PK
-        INTEGER jadwal_id FK
-        TEXT kursi
-        TEXT nama_pelanggan
-        TEXT jenis_tiket
-        INTEGER total_harga
-        TEXT waktu
-    }
-```
-
-Semua kolom bersifat `NOT NULL` (kecuali `id` yang otomatis terisi).
+![Struktur Basis Data CineBali](assets/basis-data-cinebali.png)
 
 | Tabel | Kolom | Batasan / keterangan |
 |---|---|---|
@@ -307,18 +246,6 @@ Database awalnya kosong, jadi ikuti urutan ini:
 2. Pilih **2. Kelola Jadwal**, lalu tambahkan jadwal.
 3. Pilih **3. Pesan Tiket**.
 4. Cek hasilnya di **4. Riwayat Pesanan**.
-
-### Uji cepat
-
-```bash
-python tes.py
-```
-
-Keluaran yang diharapkan:
-
-```
-Ani A1 Tiket VIP 85000
-```
 
 ## Keterbatasan
 
