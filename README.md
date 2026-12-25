@@ -163,7 +163,11 @@ Menghapus jadwal setelah konfirmasi.
 
 Memilih satu atau beberapa kursi, jenis tiket, dan nama pemesan.
 
+1. Pesanan Tiket Regular.
+
 ![Pesan tiket reguler ](assets/pesan-tiket-cinebali.png)
+
+2. Pesanan tiket VIP.
 
 ![Pesan tiket vip ](assets/tiket-vip-cinebali.png)
 
