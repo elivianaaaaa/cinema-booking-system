@@ -163,7 +163,9 @@ Menghapus jadwal setelah konfirmasi.
 
 Memilih satu atau beberapa kursi, jenis tiket, dan nama pemesan.
 
-![Pesan tiket](assets/pesan-tiket-cinebali.png)
+![Pesan tiket reguler ](assets/pesan-tiket-cinebali.png)
+
+![Pesan tiket vip ](assets/tiket-vip-cinebali.png)
 
 ### 13. Validasi kursi terisi
 
@@ -175,7 +177,7 @@ Kursi terisi ditandai `XX` dan ditolak jika dipilih.
 
 Menampilkan kursi, pemesan, jenis, total, dan waktu.
 
-![Riwayat pesanan](assets/riwayat-pesanan.png)
+![Riwayat pesanan](assets/riwayat-pesanan-tiketcinebali.png)
 
 ### 15. Batalkan pesanan
 
@@ -199,7 +201,7 @@ Jadwal yang memiliki pesanan tidak dapat dihapus.
 
 | Anggota | Akun GitHub / nama commit | Tugas |
 |---|---|---|
-| Nanda Pusvitha | Nanda Pusvitha | Kerangka awal proyek, skema database, layer repository, menu TUI, `main.py`, `tes.py`, validasi `Film`, serta penyesuaian daftar kursi dan total harga |
+| Nanda Pusvitha | `nnanda-pt` | Kerangka awal proyek, skema database, layer repository, menu TUI, `main.py`, `tes.py`, validasi `Film`, serta penyesuaian daftar kursi dan total harga |
 | Eliviana | `elivianaaaaa` | Inisialisasi repositori, skrip database awal (film, jadwal, pesanan, tiket), serta penyesuaian model `Film`, `Pesanan`, dan `BioskopService` |
 | Ratna Sintya | `RatnaSintya12` | Implementasi awal model, exception, dan `BioskopService` |
 
